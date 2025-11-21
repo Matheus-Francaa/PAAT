@@ -1,85 +1,118 @@
-/* Estilos Globais - Design System Gov.br */
+/* Design System do Governo Brasileiro - Estilos Globais */
 
-/* Importando CSS do Design System Gov.br */
-@import '@govbr-ds/core/dist/core.min.css';
+/* Importação da fonte Rawline (oficial do DS Gov) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
-/* Reset e configurações globais */
+/* Reset CSS */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+/* Definição das cores do Design System */
 :root {
-    /* Cores principais do Design System Gov.br */
-    --blue-warm-vivid-70: #1351B4;
-    --blue-warm-vivid-80: #0C326F;
-    --blue-warm-20: #C5D4EB;
-    --blue-warm-10: #E6ECF5;
-    --gray-80: #333333;
-    --gray-60: #636363;
-    --gray-20: #CCCCCC;
-    --gray-5: #F8F8F8;
-    --pure-0: #FFFFFF;
-    --green-cool-vivid-50: #168821;
-    --yellow-vivid-20: #FEE685;
-    --red-vivid-50: #E52207;
+  --primary-color: #1351b4;
+  --primary-dark: #0c326f;
+  --primary-light: #4f81c7;
+  --secondary-color: #2670e8;
+  --success-color: #168821;
+  --warning-color: #ffcd07;
+  --danger-color: #e52207;
+  --info-color: #155bcb;
+
+  --gray-1: #f8f9fa;
+  --gray-2: #e9ecef;
+  --gray-3: #dee2e6;
+  --gray-4: #ced4da;
+  --gray-5: #adb5bd;
+  --gray-6: #6c757d;
+  --gray-7: #495057;
+  --gray-8: #343a40;
+  --gray-9: #212529;
+
+  --white: #ffffff;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
 }
 
+/* Configuração global da tipografia */
 body {
-    font-family: 'Rawline', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--gray-80);
-    background-color: var(--pure-0);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  font-family: "Inter", "Rawline", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--gray-1);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Tipografia */
+/* Configuração de headings seguindo o DS Gov */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-    font-family: 'Rawline', sans-serif;
-    font-weight: 600;
-    margin-bottom: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+h2 {
+  font-size: 2rem;
+}
+h3 {
+  font-size: 1.75rem;
+}
+h4 {
+  font-size: 1.5rem;
+}
+h5 {
+  font-size: 1.25rem;
+}
+h6 {
+  font-size: 1rem;
 }
 
 /* Links */
 a {
-    color: var(--blue-warm-vivid-70);
-    text-decoration: none;
-    transition: color 0.2s ease;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 a:hover {
-    color: var(--blue-warm-vivid-80);
-    text-decoration: underline;
+  color: var(--primary-dark);
+  text-decoration: underline;
 }
 
-/* Botões base */
-button {
-    font-family: 'Rawline', sans-serif;
+/* Inputs globais */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 1rem;
 }
 
-/* Acessibilidade */
-*:focus {
-    outline: 3px solid var(--yellow-vivid-20);
-    outline-offset: 2px;
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-/* Utilitários */
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
+::-webkit-scrollbar-track {
+  background: var(--gray-2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-6);
 }
