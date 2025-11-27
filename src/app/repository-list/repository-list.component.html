@@ -1,0 +1,61 @@
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="assets/serpro-logo.png" alt="Serpro Logo">
+        </div>
+        <div class="header-actions">
+            <button class="icon-button" aria-label="Perfil">
+                <i class="user-icon">👤</i>
+            </button>
+            <button class="icon-button" aria-label="Configurações">
+                <i class="settings-icon">⚙️</i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="title-section">
+            <h1>Meus Repositórios</h1>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Digite o nome do repositório"
+                    (input)="onSearch($event)" [(ngModel)]="searchTerm">
+                <i class="search-icon">🔍</i>
+            </div>
+        </div>
+
+        <!-- Repository Cards -->
+        <div class="repository-list">
+            <div class="repository-card" *ngFor="let repo of filteredRepositories">
+                <div class="card-content">
+                    <div class="card-left">
+                        <h2 class="repo-name">{{ repo.name }}</h2>
+                        <p class="repo-description">{{ repo.description }}</p>
+                        <p class="analysis-date">
+                            <span class="date-label">Data de Análise:</span>
+                            <span class="date-value">{{ repo.analysisDate }}</span>
+                        </p>
+                    </div>
+
+                    <div class="card-center">
+                        <div class="pa-info">
+                            <p class="pa-label">Quantidade de P.As</p>
+                            <p class="pa-count">{{ repo.paCount }}</p>
+                        </div>
+                    </div>
+
+                    <div class="card-right">
+                        <button class="br-button primary" type="button" (click)="onAbrir(repo)">Abrir</button>
+                        <button class="br-button secondary" type="button" (click)="onEditar(repo)">Editar</button>
+                        <button class="br-button danger" type="button" (click)="onExcluir(repo)">Excluir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-results" *ngIf="filteredRepositories.length === 0">
+                <p>Nenhum repositório encontrado.</p>
+            </div>
+        </div>
+    </main>
+</div>

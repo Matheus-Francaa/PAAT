@@ -1,0 +1,88 @@
+<div class="page-container">
+    <!-- Header Gov.br -->
+    <header class="br-header">
+        <div class="container-lg">
+            <div class="header-top">
+                <div class="header-logo">
+                    <img src="https://www.gov.br/++theme++padrao_govbr/img/govbr-logo-large.png"
+                        alt="Governo Federal" />
+                    <div class="header-sign">PAAT</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="container-lg">
+            <h1 class="title">{{ repositoryName }}</h1>
+
+            <div class="table-wrapper">
+                <div class="br-table">
+                    <div class="table-header">
+                        <div class="table-title">Itens do Repositório</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="col-checkbox">
+                                    <div class="br-checkbox">
+                                        <input id="select-all" type="checkbox" [checked]="selectAllChecked"
+                                            (change)="toggleSelectAll()" aria-label="Selecionar todos" />
+                                        <label for="select-all"></label>
+                                    </div>
+                                </th>
+                                <th class="col-id">ID</th>
+                                <th class="col-location">Local</th>
+                                <th class="col-type">Tipo</th>
+                                <th class="col-element">Elemento</th>
+                                <th class="col-score">Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of displayedItems" class="table-row">
+                                <td class="col-checkbox">
+                                    <div class="br-checkbox">
+                                        <input id="select-{{item.id}}" type="checkbox" [(ngModel)]="item.selected"
+                                            (change)="onRowCheckboxChange()"
+                                            [attr.aria-label]="'Selecionar item ' + item.id" />
+                                        <label for="select-{{item.id}}"></label>
+                                    </div>
+                                </td>
+                                <td class="col-id">{{ item.id }}</td>
+                                <td class="col-location" title="{{ item.location }}">{{ item.location }}</td>
+                                <td class="col-type">{{ item.type }}</td>
+                                <td class="col-element">{{ item.element }}</td>
+                                <td class="col-score">{{ formatScore(item.score) }}</td>
+                            </tr>
+                            <tr *ngIf="displayedItems.length === 0">
+                                <td colspan="6" class="no-items">Nenhum item encontrado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="filter">
+                    <div class="br-select">
+                        <div class="br-input">
+                            <label for="filter-type">Filtrar por tipo</label>
+                            <select id="filter-type" [(ngModel)]="filterType" (change)="applyFilter()">
+                                <option value="Todos">Todos</option>
+                                <option value="Código">Código</option>
+                                <option value="Tabela">Tabela</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action">
+                    <button class="br-button primary" type="button" (click)="resolveSelected()">
+                        Resolver selecionados
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
