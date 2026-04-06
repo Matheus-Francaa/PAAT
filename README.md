@@ -127,6 +127,7 @@ Este projeto segue as diretrizes WCAG 2.1 nível AA:
 - [Design System Gov.br](https://www.gov.br/ds/)
 - [Documentação Angular](https://angular.dev)
 - [Guia de Acessibilidade](https://www.gov.br/governodigital/pt-br/acessibilidade-digital)
+- [User Stories — Sistema de Streaming (método INVEST)](./USER_STORIES.md)
 
 ## 📝 Licença
 
